@@ -31,6 +31,12 @@ def generate_launch_description():
     robot_type = LaunchConfiguration('robot_type')
     network_interface = LaunchConfiguration('network_interface')
     
+    controllers_yaml = PathJoinSubstitution([
+        FindPackageShare("g1_ros2_control"),
+        "config",
+        "controllers.yaml"
+    ])
+
     robot_description_command = Command([
         PathJoinSubstitution([FindExecutable(name='xacro')]),
         " ",
@@ -61,7 +67,7 @@ def generate_launch_description():
     control_node = Node(
         package="controller_manager",
         executable="ros2_control_node",
-        parameters=[robot_description],
+        parameters=[robot_description, controllers_yaml],
         output="both",
         respawn=True,
     )
