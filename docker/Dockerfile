@@ -1,7 +1,8 @@
-FROM theconstructai/theconstructai/ros-humble-beyondmimic:arm64
+FROM theconstructai/ros-humble-beyondmimic:arm64
 
 RUN cd /colcon_ws/src && \
     git clone https://bitbucket.org/theconstructcore/g1_ros2_control.git && \
+    cd /colcon_ws && \
     bash -c "source /opt/ros/humble/setup.bash && \
     colcon build --symlink-install --packages-select g1_ros2_control"
 
