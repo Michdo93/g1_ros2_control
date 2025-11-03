@@ -80,19 +80,19 @@ def generate_launch_description():
         output="screen",
     )
     
-    # Spawn joint state broadcaster (publishes /joint_states for visualization)
-    spawn_joint_state_broadcaster = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=["joint_state_broadcaster"],
-        output="screen",
-    )
+    # # Spawn joint state broadcaster (publishes /joint_states for visualization)
+    # spawn_joint_state_broadcaster = Node(
+    #     package="controller_manager",
+    #     executable="spawner",
+    #     arguments=["joint_state_broadcaster"],
+    #     output="screen",
+    # )
 
     return LaunchDescription([
         robot_type_arg,
         network_interface_arg,
         robot_state_publisher,
         control_node,
-        spawn_joint_state_broadcaster,
+        # spawn_joint_state_broadcaster,
         spawn_standby_controller,
     ])
