@@ -9,7 +9,7 @@ services:
       - ROS_DOMAIN_ID=0
     #   - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
     #   - CYCLONEDDS_URI=/var/lib/theconstruct.rrl/cyclonedds.xml
-    # volumes:
-    #   - ./volumes/ros2_control.yaml:/root/ros2_ws/install/ros2_control_demo_robot/share/ros2_control_demo_robot/config/ros2_control.yaml
+    volumes:
+      - ./volumes/g1_state_estimator.launch.py:/root/ros2_ws/install/g1_ros2_control/share/g1_ros2_control/launch/g1_basic_control.launch.py
     entrypoint: /ros_entrypoint.sh
     command: ["/bin/bash", "-lc", "ros2 launch g1_ros2_control g1_basic_control.launch.py network_interface:=eth0"]
