@@ -57,7 +57,8 @@ def setup_controllers(context):
     )
 
     set_controllers_yaml = SetLaunchConfiguration('controllers_yaml', temp_path)
-    spawner = control_spawner(['state_estimator', 'standby_controller'])
+    # spawner = control_spawner(['state_estimator', 'standby_controller'])
+    spawner = control_spawner(['state_estimator'])
     return [set_controllers_yaml, spawner]
 
 
